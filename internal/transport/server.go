@@ -81,7 +81,7 @@ func New(cfg *config.Config) (*server, error) {
 	}
 
 	// TODO: secure under jwt
-	userG := api.Group("/users")
+	userG := api.Group("/users", middleware.Auth(jwtSVC))
 	{
 		userG.GET("/:id", userHandler.GetByID)
 	}
