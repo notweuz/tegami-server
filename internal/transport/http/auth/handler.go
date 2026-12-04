@@ -57,14 +57,6 @@ func (h *Handler) Login(c *gin.Context) {
 	c.JSON(http.StatusOK, NewResponse(token))
 }
 
-func (h *Handler) RegisterHandlers(r *gin.RouterGroup) {
-	a := r.Group("/auth")
-	{
-		a.POST("/register", h.Register)
-		a.POST("/login", h.Login)
-	}
-}
-
 // TODO: add auth errors to parser
 func parseError(err error) *errs.AppError {
 	switch {

@@ -5,16 +5,19 @@ import (
 	"fmt"
 	"net/http"
 	"tegami-server/internal/config"
-	healthModule "tegami-server/internal/modules/health"
+	authMod "tegami-server/internal/modules/auth"
+	hashMod "tegami-server/internal/modules/hash"
+	healthMod "tegami-server/internal/modules/health"
+	jwtMod "tegami-server/internal/modules/jwt"
+	userMod "tegami-server/internal/modules/user"
 	"tegami-server/internal/platform/database"
-	httpRouter "tegami-server/internal/transport/http"
+	"tegami-server/internal/transport/http/auth"
+	"tegami-server/internal/transport/http/health"
 	"tegami-server/internal/transport/http/middleware"
 	"tegami-server/internal/validator"
 	"time"
 
 	_ "tegami-server/docs"
-
-	"tegami-server/internal/transport/http/health"
 
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"
@@ -22,13 +25,7 @@ import (
 	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
-type Router interface {
-	Register()
-}
-
 type server struct {
-	httpRouter Router
-
 	gin *gin.Engine
 	srv *http.Server
 }
@@ -48,7 +45,16 @@ func New(cfg *config.Config) (*server, error) {
 		return nil, fmt.Errorf("router db get: %w", err)
 	}
 
-	healthSVC := healthModule.NewService(baseDB)
+	userRepo := userMod.NewRepository(db)
+
+	userSVC := userMod.NewService(userRepo)
+	hashSVC := hashMod.NewService(cfg)
+	jwtSVC := jwtMod.NewService(cfg)
+	healthSVC := healthMod.NewService(baseDB)
+	authSVC := authMod.NewService(hashSVC, jwtSVC, userSVC)
+
+	healthHandler := health.NewHandler(healthSVC)
+	authHandler := auth.NewHandler(authSVC)
 
 	r := gin.New()
 
@@ -61,13 +67,16 @@ func New(cfg *config.Config) (*server, error) {
 		r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	}
 
-	api := r.Group("/api/v1")
-	hRouter := httpRouter.NewRouter(api,
-		health.NewHandler(healthSVC),
-	)
-
 	log.Info().Msg("registering routers")
-	hRouter.Register()
+	api := r.Group("/api/v1")
+
+	api.GET("/health", healthHandler.GetInfo)
+
+	authG := api.Group("/auth")
+	{
+		authG.POST("/register", authHandler.Register)
+		authG.POST("/login", authHandler.Login)
+	}
 
 	srv := &http.Server{
 		Addr:    fmt.Sprintf(":%d", cfg.AppPort),
@@ -75,9 +84,8 @@ func New(cfg *config.Config) (*server, error) {
 	}
 
 	return &server{
-		httpRouter: hRouter,
-		srv:        srv,
-		gin:        r,
+		srv: srv,
+		gin: r,
 	}, nil
 }
 
