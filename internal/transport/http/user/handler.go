@@ -58,14 +58,6 @@ func (h *Handler) GetByID(c *gin.Context) {
 	c.JSON(http.StatusOK, UserFromModel(*user))
 }
 
-// TODO: secure it under jwt auth
-func (h *Handler) RegisterHandlers(r *gin.RouterGroup) {
-	u := r.Group("/users")
-	{
-		u.GET("/:id", h.GetByID)
-	}
-}
-
 func parseError(err error) *errs.AppError {
 	switch {
 	case errors.Is(err, user.ErrUserNotFound):

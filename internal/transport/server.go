@@ -14,6 +14,7 @@ import (
 	"tegami-server/internal/transport/http/auth"
 	"tegami-server/internal/transport/http/health"
 	"tegami-server/internal/transport/http/middleware"
+	"tegami-server/internal/transport/http/user"
 	"tegami-server/internal/validator"
 	"time"
 
@@ -55,6 +56,7 @@ func New(cfg *config.Config) (*server, error) {
 
 	healthHandler := health.NewHandler(healthSVC)
 	authHandler := auth.NewHandler(authSVC)
+	userHandler := user.NewHandler(userSVC)
 
 	r := gin.New()
 
@@ -76,6 +78,12 @@ func New(cfg *config.Config) (*server, error) {
 	{
 		authG.POST("/register", authHandler.Register)
 		authG.POST("/login", authHandler.Login)
+	}
+
+	// TODO: secure under jwt
+	userG := api.Group("/users")
+	{
+		userG.GET("/:id", userHandler.GetByID)
 	}
 
 	srv := &http.Server{
