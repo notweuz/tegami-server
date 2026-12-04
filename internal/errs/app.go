@@ -39,6 +39,12 @@ func (e *AppError) WithErr(err error) *AppError {
 	return &cp
 }
 
+func (e *AppError) WithFields(field ...FieldError) *AppError {
+	cp := *e
+	cp.Fields = field
+	return &cp
+}
+
 func (e *AppError) Unwrap() error {
 	return e.Err
 }
