@@ -47,7 +47,7 @@ func NewHandler(svc Service) *Handler {
 func (h *Handler) GetByID(c *gin.Context) {
 	var path UserID
 	if err := c.ShouldBindUri(&path); err != nil {
-		_ = c.Error(validator.FromBindError(err)) // TODO: proper validation error binding
+		_ = c.Error(validator.FromBindError(err))
 		return
 	}
 
