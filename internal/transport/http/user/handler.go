@@ -15,7 +15,7 @@ import (
 
 var (
 	ErrBadRequest   = errs.New(errs.BadRequest, "BAD_REQUEST", "Bad request", nil)
-	ErrUnauthorized = errs.New(errs.Unauthenticated, "UNAURTHOIZED", "Unauthorized", nil)
+	ErrUnauthorized = errs.New(errs.Unauthenticated, "UNAUTHORIZED", "Unauthorized", nil)
 )
 
 type Service interface {
