@@ -33,6 +33,7 @@ func Error() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		c.Next()
 
+		log.Info().Int("errs", len(c.Errors))
 		if len(c.Errors) == 0 || c.Writer.Written() {
 			return
 		}

@@ -20,6 +20,7 @@ import (
 
 	_ "tegami-server/docs"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"
 	swaggerFiles "github.com/swaggo/files"
@@ -60,6 +61,13 @@ func New(cfg *config.Config) (*server, error) {
 
 	r := gin.New()
 
+	r.Use(
+		middleware.Logger(),
+		gin.CustomRecovery(middleware.Recovery()),
+		cors.Default(),
+		middleware.Error(),
+	)
+	
 	r.HandleMethodNotAllowed = true
 	r.NoRoute(middleware.NoRoute())
 	r.NoMethod(middleware.NoMethod())
@@ -80,9 +88,9 @@ func New(cfg *config.Config) (*server, error) {
 		authG.POST("/login", authHandler.Login)
 	}
 
-	// TODO: secure under jwt
 	userG := api.Group("/users", middleware.Auth(jwtSVC))
 	{
+		userG.GET("/me", userHandler.GetMe)
 		userG.GET("/:id", userHandler.GetByID)
 	}
 

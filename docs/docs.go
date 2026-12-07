@@ -37,23 +37,19 @@ const docTemplate = `{
         },
         "/users/{id}": {
             "get": {
-                "description": "Returns the user by their ID.",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Returns the user using current session token from header",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
                     "user"
                 ],
-                "summary": "Get the user by ID",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "User ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
+                "summary": "Get current user",
                 "responses": {
                     "200": {
                         "description": "OK",
@@ -63,6 +59,12 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "No ID provided",
+                        "schema": {
+                            "$ref": "#/definitions/failure.Response"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
                         "schema": {
                             "$ref": "#/definitions/failure.Response"
                         }

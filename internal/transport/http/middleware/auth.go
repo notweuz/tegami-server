@@ -9,6 +9,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
+	"github.com/rs/zerolog/log"
 )
 
 var (
@@ -25,6 +26,7 @@ type JWTService interface {
 
 func Auth(jwtService JWTService) gin.HandlerFunc {
 	return func(c *gin.Context) {
+		log.Info().Msg("alo?")
 		var header auth.BearerHeader
 		if err := c.ShouldBindHeader(&header); err != nil {
 			_ = c.Error(ErrTokenMissing.WithErr(err))

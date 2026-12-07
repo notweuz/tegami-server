@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"tegami-server/internal/errs"
 	"tegami-server/internal/modules/user"
+	"tegami-server/internal/transport/http/middleware"
 	"tegami-server/internal/validator"
 
 	"github.com/gin-gonic/gin"
@@ -13,7 +14,8 @@ import (
 )
 
 var (
-	ErrBadRequest = errs.New(errs.BadRequest, "BAD_REQUEST", "Bad request", nil)
+	ErrBadRequest   = errs.New(errs.BadRequest, "BAD_REQUEST", "Bad request", nil)
+	ErrUnauthorized = errs.New(errs.Unauthenticated, "UNAURTHOIZED", "Unauthorized", nil)
 )
 
 type Service interface {
@@ -38,9 +40,11 @@ func NewHandler(svc Service) *Handler {
 //	@Description	Returns the user by their ID.
 //	@Tags			user
 //	@Produce		json
-//	@Param			id	path		string			true	"User ID"
-//	@Success		200	{object}	User			"OK"
+//	@Security		BearerAuth
+//	@Param			id	path		string				true	"User ID"
+//	@Success		200	{object}	User				"OK"
 //	@Failure		400	{object}	failure.Response	"No ID provided"
+//	@Failure		401	{object}	failure.Response	"Unauthorized"
 //	@Failure		404	{object}	failure.Response	"User not found"
 //	@Failure		500	{object}	failure.Response	"Internal Server Error"
 //	@Router			/users/{id} [get]
@@ -52,6 +56,35 @@ func (h *Handler) GetByID(c *gin.Context) {
 	}
 
 	user, err := h.svc.GetByID(c.Request.Context(), path.ID)
+	if err != nil {
+		_ = c.Error(parseError(err))
+	}
+
+	c.JSON(http.StatusOK, UserFromModel(*user))
+}
+
+// GetMe
+//
+//	@Summary		Get current user
+//	@Description	Returns the user using current session token from header
+//	@Tags			user
+//	@Produce		json
+//	@Security		BearerAuth
+//	@Success		200	{object}	User				"OK"
+//	@Failure		400	{object}	failure.Response	"No ID provided"
+//	@Failure		401	{object}	failure.Response	"Unauthorized"
+//	@Failure		404	{object}	failure.Response	"User not found"
+//	@Failure		500	{object}	failure.Response	"Internal Server Error"
+//	@Router			/users/me {get}
+func (h *Handler) GetMe(c *gin.Context) {
+	userID, ok := middleware.GetIDFromContext(c)
+
+	if !ok {
+		_ = c.Error(ErrUnauthorized)
+		return
+	}
+
+	user, err := h.svc.GetByID(c.Request.Context(), userID)
 	if err != nil {
 		_ = c.Error(parseError(err))
 	}
