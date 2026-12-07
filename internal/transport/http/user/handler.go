@@ -124,9 +124,7 @@ func (h *Handler) UpdateMe(c *gin.Context) {
 		return
 	}
 
-	user, err := h.svc.UpdateMe(c.Request.Context(), userID, user.UpdateData{
-		Username: pr.Username,
-	})
+	user, err := h.svc.UpdateMe(c.Request.Context(), userID, pr.ToUpdateData())
 	if err != nil {
 		_ = c.Error(parseError(err))
 		return
