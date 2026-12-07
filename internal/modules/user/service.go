@@ -16,7 +16,7 @@ type Repository interface {
 	GetByID(ctx context.Context, id uuid.UUID) (*User, error)
 	GetByUsername(ctx context.Context, username string) (*User, error)
 	Create(ctx context.Context, users ...*User) error
-	Update(ctx context.Context, pr *UpdateData, users ...*User) error
+	Update(ctx context.Context, pr UpdateData, users ...*User) error
 }
 
 type service struct {
@@ -58,7 +58,7 @@ func (s *service) Create(ctx context.Context, users ...*User) error {
 	return nil
 }
 
-func (s *service) UpdateMe(ctx context.Context, id uuid.UUID, pr *UpdateData) (*User, error) {
+func (s *service) UpdateMe(ctx context.Context, id uuid.UUID, pr UpdateData) (*User, error) {
 	user, err := s.GetByID(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("user service update me: %w", err)
