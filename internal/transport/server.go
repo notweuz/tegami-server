@@ -67,7 +67,7 @@ func New(cfg *config.Config) (*server, error) {
 		cors.Default(),
 		middleware.Error(),
 	)
-	
+
 	r.HandleMethodNotAllowed = true
 	r.NoRoute(middleware.NoRoute())
 	r.NoMethod(middleware.NoMethod())
@@ -90,6 +90,7 @@ func New(cfg *config.Config) (*server, error) {
 
 	userG := api.Group("/users", middleware.Auth(jwtSVC))
 	{
+		userG.PATCH("/me", userHandler.UpdateMe)
 		userG.GET("/me", userHandler.GetMe)
 		userG.GET("/:id", userHandler.GetByID)
 	}

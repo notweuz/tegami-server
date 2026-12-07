@@ -8,10 +8,15 @@ import (
 	"github.com/rs/zerolog/log"
 )
 
+type UpdateData struct {
+	Username *string
+}
+
 type Repository interface {
 	GetByID(ctx context.Context, id uuid.UUID) (*User, error)
 	GetByUsername(ctx context.Context, username string) (*User, error)
 	Create(ctx context.Context, users ...*User) error
+	Update(ctx context.Context, pr *UpdateData, users ...*User) error
 }
 
 type service struct {
@@ -51,4 +56,16 @@ func (s *service) Create(ctx context.Context, users ...*User) error {
 	}
 	log.Debug().Int("amount", len(users)).Msg("user service successfully created user(s)")
 	return nil
+}
+
+func (s *service) UpdateMe(ctx context.Context, id uuid.UUID, pr *UpdateData) (*User, error) {
+	user, err := s.GetByID(ctx, id)
+	if err != nil {
+		return nil, fmt.Errorf("user service update me: %w", err)
+	}
+	if err := s.repository.Update(ctx, pr, user); err != nil {
+		return nil, fmt.Errorf("user service update me: %w", err)
+	}
+	log.Debug().Str("user_id", id.String()).Interface("changes", pr)
+	return user, nil
 }

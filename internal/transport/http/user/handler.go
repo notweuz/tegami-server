@@ -22,6 +22,7 @@ type Service interface {
 	GetByID(ctx context.Context, id uuid.UUID) (*user.User, error)
 	GetByUsername(ctx context.Context, username string) (*user.User, error)
 	Create(ctx context.Context, users ...*user.User) error
+	UpdateMe(ctx context.Context, id uuid.UUID, pr *user.UpdateData) (*user.User, error)
 }
 
 type Handler struct {
@@ -87,6 +88,46 @@ func (h *Handler) GetMe(c *gin.Context) {
 	user, err := h.svc.GetByID(c.Request.Context(), userID)
 	if err != nil {
 		_ = c.Error(parseError(err))
+	}
+
+	c.JSON(http.StatusOK, UserFromModel(*user))
+}
+
+// UpdateMe
+//
+//	@Summary		Update current user
+//	@Description	Partially updates the authenticated user. Omitted fields remain unchanged.
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Security		BearerAuth
+//	@Param			request	body		PatchRequest		true	"User update data"
+//	@Success		200		{object}	User				"OK"
+//	@Failure		400		{object}	failure.Response	"Invalid request body"
+//	@Failure		401		{object}	failure.Response	"Unauthorized"
+//	@Failure		404		{object}	failure.Response	"User not found"
+//	@Failure		409		{object}	failure.Response	"Username already exists"
+//	@Failure		500		{object}	failure.Response	"Internal Server Error"
+//	@Router			/users/me [patch]
+func (h *Handler) UpdateMe(c *gin.Context) {
+	var pr PatchRequest
+	if err := c.ShouldBindJSON(&pr); err != nil {
+		_ = c.Error(validator.FromBindError(err))
+		return
+	}
+
+	userID, ok := middleware.GetIDFromContext(c)
+	if !ok {
+		_ = c.Error(ErrUnauthorized)
+		return
+	}
+
+	user, err := h.svc.UpdateMe(c.Request.Context(), userID, &user.UpdateData{
+		Username: pr.Username,
+	})
+	if err != nil {
+		_ = c.Error(parseError(err))
+		return
 	}
 
 	c.JSON(http.StatusOK, UserFromModel(*user))
