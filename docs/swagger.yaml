@@ -1,5 +1,11 @@
 basePath: /api/v1
 definitions:
+  auth.Response:
+    properties:
+      token:
+        example: jwt token string
+        type: string
+    type: object
   failure.FieldError:
     properties:
       field:
@@ -30,6 +36,20 @@ definitions:
         example: 12.666100458s
         type: string
     type: object
+  transport_http_auth.Credentials:
+    properties:
+      password:
+        maxLength: 16
+        minLength: 8
+        type: string
+      username:
+        maxLength: 50
+        minLength: 3
+        type: string
+    required:
+    - password
+    - username
+    type: object
   transport_http_user.User:
     properties:
       created_at:
@@ -55,6 +75,74 @@ info:
   title: Tegami API
   version: "0.1"
 paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates a user and returns an authentication token.
+      parameters:
+      - description: User credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport_http_auth.Credentials'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.Response'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/failure.Response'
+        "401":
+          description: Invalid credentials
+          schema:
+            $ref: '#/definitions/failure.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/failure.Response'
+      summary: Log in a user
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user and returns an authentication token.
+      parameters:
+      - description: User credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport_http_auth.Credentials'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/auth.Response'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/failure.Response'
+        "409":
+          description: Username already exists
+          schema:
+            $ref: '#/definitions/failure.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/failure.Response'
+      summary: Register a new user
+      tags:
+      - auth
   /health:
     get:
       description: Returns the current status of the app.
