@@ -20,7 +20,7 @@ func FromBindError(err error) *errs.AppError {
 		for i, fe := range ve {
 			violation[i] = errs.FieldError{
 				Field:   fieldPath(fe),
-				Message: fe.Param(),
+				Message: fieldMessage(fe),
 			}
 		}
 		return ErrValidationFailed.WithErr(err).WithFields(violation...)
@@ -42,4 +42,23 @@ func fieldPath(fe validator.FieldError) string {
 		return rest
 	}
 	return fe.Field()
+}
+
+func fieldMessage(fe validator.FieldError) string {
+	switch fe.Tag() {
+	case "required":
+		return "Field is required"
+	case "min":
+		return "Minimum allowed value: " + fe.Param()
+	case "max":
+		return "Maximum allowed value: " + fe.Param()
+	case "email":
+		return "Invalid email address"
+	case "alphanum":
+		return "Only alphanumeric characters are allowed"
+	case "oneof":
+		return "Allowed values: " + fe.Param()
+	default:
+		return "Invalid field value"
+	}
 }
