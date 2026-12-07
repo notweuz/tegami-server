@@ -76,7 +76,7 @@ func (h *Handler) GetByID(c *gin.Context) {
 //	@Failure		401	{object}	failure.Response	"Unauthorized"
 //	@Failure		404	{object}	failure.Response	"User not found"
 //	@Failure		500	{object}	failure.Response	"Internal Server Error"
-//	@Router			/users/me {get}
+//	@Router			/users/me [get]
 func (h *Handler) GetMe(c *gin.Context) {
 	userID, ok := middleware.GetIDFromContext(c)
 
