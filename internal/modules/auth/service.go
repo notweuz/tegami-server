@@ -4,9 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	userModule "tegami-server/internal/modules/user"
-	"tegami-server/internal/transport/http/auth"
-	"tegami-server/internal/transport/http/user"
+	"tegami-server/internal/modules/user"
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
@@ -22,14 +20,19 @@ type JWTService interface {
 	ParseToken(ctx context.Context, tokenString string) (uuid.UUID, error)
 }
 
+type UserService interface {
+	GetByUsername(ctx context.Context, username string) (*user.User, error)
+	Create(ctx context.Context, users ...*user.User) error
+}
+
 type service struct {
 	hashService HashService
 	jwtService  JWTService
-	userService user.Service
+	userService UserService
 	dummyHash   string
 }
 
-func NewService(hashService HashService, jwtService JWTService, userService user.Service) *service {
+func NewService(hashService HashService, jwtService JWTService, userService UserService) *service {
 	dummyHash, err := hashService.HashPassword(context.Background(), "dummy-password")
 	if err != nil {
 		log.Error().Err(err).Msg("couldn't create dummy hash")
@@ -43,12 +46,12 @@ func NewService(hashService HashService, jwtService JWTService, userService user
 	}
 }
 
-func (s *service) Register(ctx context.Context, req auth.Credentials) (string, error) {
+func (s *service) Register(ctx context.Context, req Credentials) (string, error) {
 	encryptedPassword, err := s.hashService.HashPassword(ctx, req.Password)
 	if err != nil {
 		return "", fmt.Errorf("register: %w", err)
 	}
-	u := &userModule.User{Username: req.Username, Password: encryptedPassword}
+	u := &user.User{Username: req.Username, Password: encryptedPassword}
 	if err := s.userService.Create(ctx, u); err != nil {
 		return "", fmt.Errorf("register: %w", err)
 	}
@@ -59,10 +62,10 @@ func (s *service) Register(ctx context.Context, req auth.Credentials) (string, e
 	return token, nil
 }
 
-func (s *service) Login(ctx context.Context, req auth.Credentials) (string, error) {
+func (s *service) Login(ctx context.Context, req Credentials) (string, error) {
 	u, err := s.userService.GetByUsername(ctx, req.Username)
 
-	if err != nil && !errors.Is(err, userModule.ErrUserNotFound) {
+	if err != nil && !errors.Is(err, user.ErrUserNotFound) {
 		return "", fmt.Errorf("login: %w", err)
 	}
 
@@ -88,4 +91,9 @@ func (s *service) Login(ctx context.Context, req auth.Credentials) (string, erro
 	}
 
 	return token, nil
+}
+
+type Credentials struct {
+	Username string
+	Password string
 }
