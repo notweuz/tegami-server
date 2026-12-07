@@ -46,10 +46,7 @@ func (h *Handler) Register(c *gin.Context) {
 		_ = c.Error(validator.FromBindError(err))
 		return
 	}
-	token, err := h.service.Register(c.Request.Context(), auth.Credentials{
-		Username: req.Username,
-		Password: req.Password,
-	})
+	token, err := h.service.Register(c.Request.Context(), req.ToModel())
 	if err != nil {
 		_ = c.Error(parseError(err))
 		return
@@ -76,10 +73,7 @@ func (h *Handler) Login(c *gin.Context) {
 		_ = c.Error(validator.FromBindError(err))
 		return
 	}
-	token, err := h.service.Login(c.Request.Context(), auth.Credentials{
-		Username: req.Username,
-		Password: req.Password,
-	})
+	token, err := h.service.Login(c.Request.Context(), req.ToModel())
 	if err != nil {
 		_ = c.Error(parseError(err))
 		return
