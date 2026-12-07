@@ -357,7 +357,7 @@ const docTemplate = `{
             "properties": {
                 "commit": {
                     "type": "string",
-                    "example": "2acec66b3b1efbe040f738b18cbb7f60f841fddc"
+                    "example": "2acec66"
                 },
                 "status": {
                     "type": "string",
@@ -379,12 +379,14 @@ const docTemplate = `{
                 "password": {
                     "type": "string",
                     "maxLength": 16,
-                    "minLength": 8
+                    "minLength": 8,
+                    "example": "secure_Password1234"
                 },
                 "username": {
                     "type": "string",
                     "maxLength": 50,
-                    "minLength": 3
+                    "minLength": 3,
+                    "example": "john_doe"
                 }
             }
         },

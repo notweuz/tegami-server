@@ -27,7 +27,7 @@ definitions:
   health.InfoResponse:
     properties:
       commit:
-        example: 2acec66b3b1efbe040f738b18cbb7f60f841fddc
+        example: 2acec66
         type: string
       status:
         example: UP
@@ -39,10 +39,12 @@ definitions:
   transport_http_auth.Credentials:
     properties:
       password:
+        example: secure_Password1234
         maxLength: 16
         minLength: 8
         type: string
       username:
+        example: john_doe
         maxLength: 50
         minLength: 3
         type: string
