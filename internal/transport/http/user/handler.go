@@ -59,6 +59,7 @@ func (h *Handler) GetByID(c *gin.Context) {
 	user, err := h.svc.GetByID(c.Request.Context(), path.ID)
 	if err != nil {
 		_ = c.Error(parseError(err))
+		return
 	}
 
 	c.JSON(http.StatusOK, UserFromModel(*user))
@@ -88,6 +89,7 @@ func (h *Handler) GetMe(c *gin.Context) {
 	user, err := h.svc.GetByID(c.Request.Context(), userID)
 	if err != nil {
 		_ = c.Error(parseError(err))
+		return
 	}
 
 	c.JSON(http.StatusOK, UserFromModel(*user))
