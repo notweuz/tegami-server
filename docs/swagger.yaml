@@ -164,14 +164,22 @@ paths:
       parameters:
       - description: Search by username
         in: query
+        maxLength: 20
+        minLength: 3
         name: search
+        required: true
         type: string
-      - description: Limit
+      - default: 20
+        description: Limit
         in: query
+        maximum: 100
+        minimum: 1
         name: limit
         type: integer
-      - description: Offset
+      - default: 0
+        description: Offset
         in: query
+        minimum: 0
         name: offset
         type: integer
       produces:

@@ -156,19 +156,27 @@ const docTemplate = `{
                 "summary": "Get all users",
                 "parameters": [
                     {
+                        "maxLength": 20,
+                        "minLength": 3,
                         "type": "string",
                         "description": "Search by username",
                         "name": "search",
-                        "in": "query"
+                        "in": "query",
+                        "required": true
                     },
                     {
+                        "maximum": 100,
+                        "minimum": 1,
                         "type": "integer",
+                        "default": 20,
                         "description": "Limit",
                         "name": "limit",
                         "in": "query"
                     },
                     {
+                        "minimum": 0,
                         "type": "integer",
+                        "default": 0,
                         "description": "Offset",
                         "name": "offset",
                         "in": "query"
