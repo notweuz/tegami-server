@@ -7,6 +7,7 @@ import (
 	"tegami-server/internal/errs"
 	"tegami-server/internal/modules/user"
 	"tegami-server/internal/transport/http/middleware"
+	"tegami-server/internal/util"
 	"tegami-server/internal/validator"
 
 	"github.com/gin-gonic/gin"
@@ -19,6 +20,7 @@ var (
 )
 
 type Service interface {
+	GetAll(ctx context.Context, query user.Query) ([]*user.User, error)
 	GetByID(ctx context.Context, id uuid.UUID) (*user.User, error)
 	GetByUsername(ctx context.Context, username string) (*user.User, error)
 	Create(ctx context.Context, users ...*user.User) error
@@ -62,7 +64,7 @@ func (h *Handler) GetByID(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, UserFromModel(*user))
+	c.JSON(http.StatusOK, UserFromModel(user))
 }
 
 // GetMe
@@ -92,7 +94,7 @@ func (h *Handler) GetMe(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, UserFromModel(*user))
+	c.JSON(http.StatusOK, UserFromModel(user))
 }
 
 // UpdateMe
@@ -130,7 +132,38 @@ func (h *Handler) UpdateMe(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, UserFromModel(*user))
+	c.JSON(http.StatusOK, UserFromModel(user))
+}
+
+// GetAll
+//
+//	@Summary		Get all users
+//	@Description	Returns users with optional search and pagination.
+//	@Tags			user
+//	@Produce		json
+//	@Security		BearerAuth
+//	@Param			search	query		string				false	"Search by username"	minlength(3)	maxlength(20)
+//	@Param			limit	query		int					false	"Limit"					default(20)		minimum(1)	maximum(100)
+//	@Param			offset	query		int					false	"Offset"				default(0)		minimum(0)
+//	@Success		200		{array}		User				"OK"
+//	@Failure		400		{object}	failure.Response	"Invalid query parameters"
+//	@Failure		401		{object}	failure.Response	"Unauthorized"
+//	@Failure		500		{object}	failure.Response	"Internal Server Error"
+//	@Router			/users [get]
+func (h *Handler) GetAll(c *gin.Context) {
+	var query GetAllRequest
+	if err := c.ShouldBindQuery(&query); err != nil {
+		_ = c.Error(validator.FromBindError(err))
+		return
+	}
+
+	users, err := h.svc.GetAll(c.Request.Context(), query.ToModelQuery())
+	if err != nil {
+		_ = c.Error(parseError(err))
+		return
+	}
+
+	c.JSON(http.StatusOK, util.MapToList(users, UserFromModel))
 }
 
 func parseError(err error) *errs.AppError {

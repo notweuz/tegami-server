@@ -93,6 +93,7 @@ func New(cfg *config.Config) (*server, error) {
 		userG.PATCH("/me", userHandler.UpdateMe)
 		userG.GET("/me", userHandler.GetMe)
 		userG.GET("/:id", userHandler.GetByID)
+		userG.GET("/", userHandler.GetAll)
 	}
 
 	srv := &http.Server{

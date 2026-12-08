@@ -77,6 +77,28 @@ func (r *repository) Update(ctx context.Context, ud UpdateData, users ...*User) 
 	return nil
 }
 
+func (r *repository) GetAll(ctx context.Context, query Query) ([]*User, error) {
+	var users []*User
+
+	db := r.db.WithContext(ctx).Model(&User{})
+
+	if query.Search != "" {
+		db = db.Where("username ILIKE ?", "%"+query.Search+"%")
+	}
+
+	err := db.
+		Order("id ASC").
+		Limit(query.Limit).
+		Offset(query.Offset).
+		Find(&users).Error
+
+	if err != nil {
+		return nil, fmt.Errorf("get users: %w", mapError(err))
+	}
+
+	return users, nil
+}
+
 func mapError(err error) error {
 	switch {
 	case errors.Is(err, gorm.ErrRecordNotFound):
