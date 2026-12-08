@@ -22,7 +22,7 @@ type Service interface {
 	GetByID(ctx context.Context, id uuid.UUID) (*user.User, error)
 	GetByUsername(ctx context.Context, username string) (*user.User, error)
 	Create(ctx context.Context, users ...*user.User) error
-	UpdateMe(ctx context.Context, id uuid.UUID, pr user.UpdateData) (*user.User, error)
+	Update(ctx context.Context, id uuid.UUID, pr user.UpdateData) (*user.User, error)
 }
 
 type Handler struct {
@@ -124,7 +124,7 @@ func (h *Handler) UpdateMe(c *gin.Context) {
 		return
 	}
 
-	user, err := h.svc.UpdateMe(c.Request.Context(), userID, pr.ToUpdateData())
+	user, err := h.svc.Update(c.Request.Context(), userID, pr.ToUpdateData())
 	if err != nil {
 		_ = c.Error(parseError(err))
 		return

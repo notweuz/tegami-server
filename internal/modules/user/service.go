@@ -58,7 +58,7 @@ func (s *service) Create(ctx context.Context, users ...*User) error {
 	return nil
 }
 
-func (s *service) UpdateMe(ctx context.Context, id uuid.UUID, pr UpdateData) (*User, error) {
+func (s *service) Update(ctx context.Context, id uuid.UUID, pr UpdateData) (*User, error) {
 	user, err := s.GetByID(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("user service update me: %w", err)
