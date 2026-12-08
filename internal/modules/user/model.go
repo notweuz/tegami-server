@@ -7,7 +7,7 @@ import (
 )
 
 type User struct {
-	ID       uuid.UUID
+	ID       uuid.UUID `gorm:"type:uuid;primaryKey;default:(-)"`
 	Username string
 	Password string
 
