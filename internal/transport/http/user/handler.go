@@ -142,9 +142,9 @@ func (h *Handler) UpdateMe(c *gin.Context) {
 //	@Tags			user
 //	@Produce		json
 //	@Security		BearerAuth
-//	@Param			search	query		string				false	"Search by username"	minlength(3)	maxlength(20)
-//	@Param			limit	query		int					false	"Limit"					default(20)		minimum(1)	maximum(100)
-//	@Param			offset	query		int					false	"Offset"				default(0)		minimum(0)
+//	@Param			search	query		string				false	"Search by username"
+//	@Param			limit	query		int					false	"Limit"				
+//	@Param			offset	query		int					false	"Offset"			
 //	@Success		200		{array}		User				"OK"
 //	@Failure		400		{object}	failure.Response	"Invalid query parameters"
 //	@Failure		401		{object}	failure.Response	"Unauthorized"
