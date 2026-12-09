@@ -10,4 +10,4 @@ clean:
 	rm -rf ./bin
 
 swag:
-	swag init -d ./cmd/tegami-server
+	swag init -d ./cmd/tegami-server,./internal
