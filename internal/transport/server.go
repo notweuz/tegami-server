@@ -73,7 +73,7 @@ func New(cfg *config.Config) (*server, error) {
 	r.NoMethod(middleware.NoMethod())
 
 	if cfg.ExposeSwagger {
-		log.Info().Msg("expose swagger is enabling, creating swagger endpoint")
+		log.Info().Msg("expose swagger is enabled, creating swagger endpoint")
 		r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	}
 
