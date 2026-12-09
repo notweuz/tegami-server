@@ -1,7 +1,10 @@
-.PHONY: build run clean
+.PHONY: build run clean test swag
 
 build:
 	go build -o ./bin/tegami-server ./cmd/tegami-server
+
+test:
+	go test ./...
 
 run: build
 	./bin/tegami-server
