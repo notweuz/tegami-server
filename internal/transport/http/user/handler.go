@@ -64,7 +64,7 @@ func (h *Handler) GetByID(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, UserFromModel(user))
+	c.JSON(http.StatusOK, ToHTTP(user))
 }
 
 // GetMe
@@ -94,7 +94,7 @@ func (h *Handler) GetMe(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, UserFromModel(user))
+	c.JSON(http.StatusOK, ToHTTP(user))
 }
 
 // UpdateMe
@@ -132,7 +132,7 @@ func (h *Handler) UpdateMe(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, UserFromModel(user))
+	c.JSON(http.StatusOK, ToHTTP(user))
 }
 
 // GetAll
@@ -163,7 +163,7 @@ func (h *Handler) GetAll(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, util.MapToList(users, UserFromModel))
+	c.JSON(http.StatusOK, util.MapToList(users, ToHTTP))
 }
 
 func parseError(err error) *errs.AppError {
