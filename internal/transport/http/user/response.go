@@ -1,8 +1,9 @@
 package user
 
 import (
-	"tegami-server/internal/modules/user"
 	"time"
+
+	"github.com/notweuz/tegami-server/internal/modules/user"
 
 	"github.com/google/uuid"
 )

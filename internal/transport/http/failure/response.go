@@ -1,6 +1,6 @@
 package failure
 
-import "tegami-server/internal/errs"
+import "github.com/notweuz/tegami-server/internal/errs"
 
 type FieldError struct {
 	Field   string `json:"field"`

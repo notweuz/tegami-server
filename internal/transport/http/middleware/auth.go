@@ -4,8 +4,9 @@ import (
 	"context"
 	"fmt"
 	"strings"
-	"tegami-server/internal/errs"
-	"tegami-server/internal/transport/http/auth"
+
+	"github.com/notweuz/tegami-server/internal/errs"
+	"github.com/notweuz/tegami-server/internal/transport/http/auth"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"

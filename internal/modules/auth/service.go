@@ -4,7 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"tegami-server/internal/modules/user"
+
+	"github.com/notweuz/tegami-server/internal/modules/user"
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"

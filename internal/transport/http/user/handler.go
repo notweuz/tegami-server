@@ -4,11 +4,12 @@ import (
 	"context"
 	"errors"
 	"net/http"
-	"tegami-server/internal/errs"
-	"tegami-server/internal/modules/user"
-	"tegami-server/internal/transport/http/middleware"
-	"tegami-server/internal/util"
-	"tegami-server/internal/validator"
+
+	"github.com/notweuz/tegami-server/internal/errs"
+	"github.com/notweuz/tegami-server/internal/modules/user"
+	"github.com/notweuz/tegami-server/internal/transport/http/middleware"
+	"github.com/notweuz/tegami-server/internal/util"
+	"github.com/notweuz/tegami-server/internal/validator"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"

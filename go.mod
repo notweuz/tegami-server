@@ -1,4 +1,4 @@
-module tegami-server
+module github.com/notweuz/tegami-server
 
 go 1.26.10
 

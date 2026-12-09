@@ -4,8 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"tegami-server/internal/config"
 	"time"
+
+	"github.com/notweuz/tegami-server/internal/config"
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"

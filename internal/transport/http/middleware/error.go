@@ -3,9 +3,10 @@ package middleware
 import (
 	"errors"
 	"net/http"
-	"tegami-server/internal/errs"
-	"tegami-server/internal/transport/http/failure"
-	"tegami-server/internal/util"
+
+	"github.com/notweuz/tegami-server/internal/errs"
+	"github.com/notweuz/tegami-server/internal/transport/http/failure"
+	"github.com/notweuz/tegami-server/internal/util"
 
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"

@@ -2,7 +2,8 @@ package health
 
 import (
 	"context"
-	"tegami-server/internal/util"
+
+	"github.com/notweuz/tegami-server/internal/util"
 )
 
 type DBChecker interface {

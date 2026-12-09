@@ -1,6 +1,6 @@
 package user
 
-import "tegami-server/internal/modules/user"
+import "github.com/notweuz/tegami-server/internal/modules/user"
 
 type GetAllRequest struct {
 	Search string `form:"search" binding:"required,min=3,max=20"`

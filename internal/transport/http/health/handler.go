@@ -3,7 +3,8 @@ package health
 import (
 	"context"
 	"net/http"
-	"tegami-server/internal/modules/health"
+
+	"github.com/notweuz/tegami-server/internal/modules/health"
 
 	"github.com/gin-gonic/gin"
 )

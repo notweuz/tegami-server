@@ -1,7 +1,7 @@
 package middleware
 
 import (
-	"tegami-server/internal/errs"
+	"github.com/notweuz/tegami-server/internal/errs"
 
 	"github.com/gin-gonic/gin"
 )

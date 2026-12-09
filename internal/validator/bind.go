@@ -4,7 +4,8 @@ import (
 	"encoding/json"
 	"errors"
 	"strings"
-	"tegami-server/internal/errs"
+
+	"github.com/notweuz/tegami-server/internal/errs"
 
 	"github.com/go-playground/validator/v10"
 )

@@ -16,7 +16,7 @@ const (
 	defaultJWTSecret     = "secret"
 	defaultAppPort       = 8080
 	defaultLogLevel      = "info"
-	defaultDatabaseDSN   = "host=localhost user=postgres password=postgres dbname=tegami-server port=5432 sslmode=disable"
+	defaultDatabaseDSN   = "host=localhost user=postgres password=postgres dbname=github.com/notweuz/tegami-server port=5432 sslmode=disable"
 	defaultArgon2Threads = 4
 	defaultArgon2Memory  = 6 * 1024
 	defaultExposeSwagger = false

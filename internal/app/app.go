@@ -6,9 +6,10 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
-	"tegami-server/internal/config"
-	"tegami-server/internal/platform/logger"
-	"tegami-server/internal/transport"
+
+	"github.com/notweuz/tegami-server/internal/config"
+	"github.com/notweuz/tegami-server/internal/platform/logger"
+	"github.com/notweuz/tegami-server/internal/transport"
 
 	"github.com/rs/zerolog/log"
 )

@@ -3,8 +3,9 @@ package database
 import (
 	"context"
 	"fmt"
-	"tegami-server/internal/config"
-	"tegami-server/migrations"
+
+	"github.com/notweuz/tegami-server/internal/config"
+	"github.com/notweuz/tegami-server/migrations"
 
 	"github.com/pressly/goose/v3"
 	"github.com/rs/zerolog/log"

@@ -7,7 +7,8 @@ import (
 	"encoding/base64"
 	"fmt"
 	"strings"
-	"tegami-server/internal/config"
+
+	"github.com/notweuz/tegami-server/internal/config"
 
 	"golang.org/x/crypto/argon2"
 )

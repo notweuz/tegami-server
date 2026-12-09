@@ -1,6 +1,6 @@
 package auth
 
-import "tegami-server/internal/modules/auth"
+import "github.com/notweuz/tegami-server/internal/modules/auth"
 
 type Credentials struct {
 	Username string `json:"username" binding:"required,min=3,max=20" example:"john_doe"`

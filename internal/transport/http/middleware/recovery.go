@@ -2,7 +2,8 @@ package middleware
 
 import (
 	"net/http"
-	"tegami-server/internal/transport/http/failure"
+
+	"github.com/notweuz/tegami-server/internal/transport/http/failure"
 
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"

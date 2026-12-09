@@ -2,7 +2,8 @@ package logger
 
 import (
 	"os"
-	"tegami-server/internal/config"
+
+	"github.com/notweuz/tegami-server/internal/config"
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"

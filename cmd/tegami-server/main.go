@@ -1,8 +1,8 @@
 package main
 
 import (
-	"tegami-server/internal/app"
-	"tegami-server/internal/config"
+	"github.com/notweuz/tegami-server/internal/app"
+	"github.com/notweuz/tegami-server/internal/config"
 
 	"github.com/rs/zerolog/log"
 )
