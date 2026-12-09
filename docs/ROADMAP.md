@@ -52,6 +52,9 @@ In this phase, the focus is on establishing basic authorization and a user datab
 ## M2: Chats and History.
 In this phase, the focus is on designing the chat database schema and building REST endpoints for conversation management and message persistence. Having a working HTTP layer makes it easy to test all business logic and permissions via Swagger before introducing WebSockets.
 
+- [ ] **Tests**
+  - [ ] Write tests using `mockery` for already existing parts of code
+  - [ ] Write tests for `Chats` and `History` (and everything from M2 phase)
 - [ ] **Models & Database:**
   - [ ] Define `Chat`, `Participant`, and `Message` GORM models
 - [ ] **Repository Layer:**
