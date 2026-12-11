@@ -62,3 +62,54 @@ func Test_GenerateToken(t *testing.T) {
 }
 
 // TODO: Tests for ParseToken
+func Test_ParseToken(t *testing.T) {
+	cfg := loadConfig()
+	svc := jwtM.NewService(cfg)
+	randomUUID, _ := uuid.NewRandom()
+
+	expired := validClaims(randomUUID.String())
+	expired.ExpiresAt = jwt.NewNumericDate(time.Now().Add(-time.Minute))
+
+	noExpiration := validClaims(randomUUID.String())
+	noExpiration.ExpiresAt = nil
+
+	tests := []struct {
+		name    string
+		token   string
+		wantErr error
+	}{
+		{
+			name:    "wrong secret",
+			token:   signToken(t, jwt.SigningMethodHS256, []byte("other-secret"), validClaims(randomUUID.String())),
+			wantErr: jwtM.ErrInvalidTokenClaims,
+		},
+		{
+			name:    "expired",
+			token:   signToken(t, jwt.SigningMethodHS256, []byte(cfg.JWTSecret), expired),
+			wantErr: jwtM.ErrTokenExpired,
+		},
+		{
+			name:    "no expiration",
+			token:   signToken(t, jwt.SigningMethodHS256, []byte(cfg.JWTSecret), noExpiration),
+			wantErr: jwtM.ErrJWTInvalid,
+		},
+		{
+			name:    "garbage",
+			token:   "not-a-jwt",
+			wantErr: jwtM.ErrJWTInvalid,
+		},
+		{
+			name:    "none algorithm",
+			token:   signToken(t, jwt.SigningMethodNone, jwt.UnsafeAllowNoneSignatureType, validClaims(randomUUID.String())),
+			wantErr: jwtM.ErrJWTInvalid,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			userID, err := svc.ParseToken(t.Context(), tt.token)
+			assert.Zero(t, userID)
+			assert.Error(t, tt.wantErr, err)
+		})
+	}
+}
