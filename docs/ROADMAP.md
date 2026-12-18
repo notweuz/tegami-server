@@ -56,7 +56,8 @@ In this phase, the focus is on designing the chat database schema and building R
   - [ ] Write tests using `mockery` for already existing parts of code
   - [ ] Write tests for `Chats` and `History` (and everything from M2 phase)
 - [ ] **Models & Database:**
-  - [ ] Define `Chat`, `Member`, and `Message` GORM models
+  - [x] Define `Chat`, `Member`, and `Message` migrations
+  - [ ] Create `Chat`, `Member`, and `Message` GORM model
 - [ ] **Repository Layer:**
   - [ ] Implement Chat repository
   - [ ] Implement Message repository
