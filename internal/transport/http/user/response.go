@@ -15,7 +15,7 @@ type User struct {
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
-func ToHTTP(model *user.User) User {
+func ToHTTP(model user.User) User {
 	return User{
 		ID:        model.ID,
 		Username:  model.Username,

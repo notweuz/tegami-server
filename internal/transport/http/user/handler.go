@@ -21,7 +21,7 @@ var (
 )
 
 type Service interface {
-	GetAll(ctx context.Context, query user.Query) ([]*user.User, error)
+	GetAll(ctx context.Context, query user.Query) ([]user.User, error)
 	GetByID(ctx context.Context, id uuid.UUID) (*user.User, error)
 	GetByUsername(ctx context.Context, username string) (*user.User, error)
 	Create(ctx context.Context, users ...*user.User) error
@@ -65,7 +65,7 @@ func (h *Handler) GetByID(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, ToHTTP(user))
+	c.JSON(http.StatusOK, ToHTTP(*user))
 }
 
 // GetMe
@@ -95,7 +95,7 @@ func (h *Handler) GetMe(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, ToHTTP(user))
+	c.JSON(http.StatusOK, ToHTTP(*user))
 }
 
 // UpdateMe
@@ -133,7 +133,7 @@ func (h *Handler) UpdateMe(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, ToHTTP(user))
+	c.JSON(http.StatusOK, ToHTTP(*user))
 }
 
 // GetAll

@@ -19,7 +19,7 @@ type Query struct {
 }
 
 type Repository interface {
-	GetAll(ctx context.Context, query Query) ([]*User, error)
+	GetAll(ctx context.Context, query Query) ([]User, error)
 	GetByID(ctx context.Context, id uuid.UUID) (*User, error)
 	GetByUsername(ctx context.Context, username string) (*User, error)
 	Create(ctx context.Context, users ...*User) error
@@ -77,7 +77,7 @@ func (s *service) Update(ctx context.Context, id uuid.UUID, pr UpdateData) (*Use
 	return user, nil
 }
 
-func (s *service) GetAll(ctx context.Context, query Query) ([]*User, error) {
+func (s *service) GetAll(ctx context.Context, query Query) ([]User, error) {
 	users, err := s.repository.GetAll(ctx, query)
 	if err != nil {
 		return nil, fmt.Errorf("user service get all: %w", err)

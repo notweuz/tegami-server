@@ -77,8 +77,8 @@ func (r *repository) Update(ctx context.Context, ud UpdateData, users ...*User) 
 	return nil
 }
 
-func (r *repository) GetAll(ctx context.Context, query Query) ([]*User, error) {
-	var users []*User
+func (r *repository) GetAll(ctx context.Context, query Query) ([]User, error) {
+	var users []User
 
 	db := r.db.WithContext(ctx).Model(&User{})
 
