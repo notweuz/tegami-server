@@ -38,7 +38,7 @@ func (r *repository) GetByChatID(ctx context.Context, chatID uuid.UUID, query Qu
 		db = db.Where("messages.member_id = ?", query.MemberID)
 	}
 	if query.Content != "" {
-		db = db.Where("messages.content LIKE ?", "%"+query.Content+"%")
+		db = db.Where("messages.content ILIKE ?", "%"+query.Content+"%")
 	}
 
 	err := db.Find(&messages).Error
