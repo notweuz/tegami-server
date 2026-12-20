@@ -41,6 +41,13 @@ func (s *service) GetByID(ctx context.Context, id uuid.UUID) (*Message, error) {
 }
 
 func (s *service) GetByChatID(ctx context.Context, chatID uuid.UUID, query Query) ([]Message, error) {
+	if query.Limit < 1 || query.Limit > 20 {
+		query.Limit = 20
+	}
+	if query.Offset < 0 {
+		query.Offset = 0
+	}
+
 	messages, err := s.repository.GetByChatID(ctx, chatID, query)
 	if err != nil {
 		log.Error().Str("chat_id", chatID.String()).Err(err).Msg("message service get by chat id")
