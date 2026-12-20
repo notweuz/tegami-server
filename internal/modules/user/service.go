@@ -78,6 +78,13 @@ func (s *service) Update(ctx context.Context, id uuid.UUID, pr UpdateData) (*Use
 }
 
 func (s *service) GetAll(ctx context.Context, query Query) ([]User, error) {
+	if query.Limit < 1 || query.Limit > 20 {
+		query.Limit = 20
+	}
+	if query.Offset < 0 {
+		query.Offset = 0
+	}
+
 	users, err := s.repository.GetAll(ctx, query)
 	if err != nil {
 		return nil, fmt.Errorf("user service get all: %w", err)
