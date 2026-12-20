@@ -60,7 +60,7 @@ In this phase, the focus is on designing the chat database schema and building R
   - [ ] Create `Chat`, `Member`, and `Message` GORM model
 - [ ] **Repository Layer:**
   - [ ] Implement Chat repository
-  - [ ] Implement Message repository
+  - [x] Implement Message repository
 - [ ] **Chat Endpoints:**
   - [ ] Create `POST /api/v1/chats` to start a 1-on-1 chat (return the existing chat if a dialog between the two users already exists)
   - [ ] Create `GET /api/v1/chats` to retrieve the user's conversation list ordered by the latest message timestamp
