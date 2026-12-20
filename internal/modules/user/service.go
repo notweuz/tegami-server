@@ -39,7 +39,7 @@ func NewService(repository Repository) *service {
 func (s *service) GetByID(ctx context.Context, id uuid.UUID) (*User, error) {
 	user, err := s.repository.GetByID(ctx, id)
 	if err != nil {
-		log.Error().Err(err).Str("uuid", id.String()).Msg("user service get by id")
+		log.Error().Err(err).Str("id", id.String()).Msg("user service get by id")
 		return nil, fmt.Errorf("user service get by id: %w", err)
 	}
 	log.Debug().Str("id", id.String()).Msg("user service get by id found user")
