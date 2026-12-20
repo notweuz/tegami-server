@@ -2,17 +2,50 @@ package message
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/google/uuid"
+	"github.com/rs/zerolog/log"
 )
 
 type Repository interface {
 	GetByID(ctx context.Context, id uuid.UUID) (*Message, error)
-	GetByMemberID(ctx context.Context, memberID uuid.UUID, query Query) ([]Message, error)
 	GetByChatID(ctx context.Context, chatID uuid.UUID, query Query) ([]Message, error)
 }
 
 type Query struct {
-	Limit  int
-	Offset int
+	MemberID uuid.UUID
+	Content  string
+	Limit    int
+	Offset   int
+}
+
+type service struct {
+	repository Repository
+}
+
+func NewService(repository Repository) *service {
+	return &service{
+		repository: repository,
+	}
+}
+
+func (s *service) GetByID(ctx context.Context, id uuid.UUID) (*Message, error) {
+	message, err := s.repository.GetByID(ctx, id)
+	if err != nil {
+		log.Error().Str("id", id.String()).Err(err).Msg("message service get by id")
+		return nil, fmt.Errorf("message service get by id: %w", err)
+	}
+	log.Debug().Str("id", id.String()).Msg("message service get by id found message")
+	return message, nil
+}
+
+func (s *service) GetByChatID(ctx context.Context, chatID uuid.UUID, query Query) ([]Message, error) {
+	messages, err := s.repository.GetByChatID(ctx, chatID, query)
+	if err != nil {
+		log.Error().Str("chat_id", chatID.String()).Err(err).Msg("message service get by chat id")
+		return nil, fmt.Errorf("message service get by chat id: %w", err)
+	}
+	log.Debug().Str("chat_id", chatID.String()).Msg("message service get by chat id found messages")
+	return messages, nil
 }
