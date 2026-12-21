@@ -10,5 +10,6 @@ CREATE TABLE members (
     UNIQUE (user_id, chat_id)
 );
 
+CREATE INDEX idx_members_chat_id ON members(chat_id);
 -- +goose Down
 DROP TABLE IF EXISTS members;
