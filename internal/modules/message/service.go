@@ -14,8 +14,8 @@ type Repository interface {
 	GetByChatID(ctx context.Context, chatID uuid.UUID, query Query) ([]Message, error)
 }
 
-type MemberRepository interface {
-	GetByUserID(ctx context.Context, userID uuid.UUID) // TODO: make it return (*Member, error)
+type MemberService interface {
+	GetChatMember(ctx context.Context, chatID uuid.UUID, userID uuid.UUID) // TODO: make it return (*Member, error)
 }
 
 type Query struct {
@@ -59,7 +59,7 @@ func (s *service) GetByChatID(ctx context.Context, chatID uuid.UUID, query Query
 		query.Offset = 0
 	}
 	// TODO: check does user has access to chat
-	
+
 	messages, err := s.repository.GetByChatID(ctx, chatID, query)
 	if err != nil {
 		log.Error().Str("chat_id", chatID.String()).Err(err).Msg("message service get by chat id")
