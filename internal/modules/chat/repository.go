@@ -25,7 +25,7 @@ func (r *repository) GetByID(ctx context.Context, id uuid.UUID) (*Chat, error) {
 	return &chat, nil
 }
 
-func (r *repository) GetAllByUserID(ctx context.Context, userID uuid.UUID, query Query) ([]Chat, error) {
+func (r *repository) GetByUserID(ctx context.Context, userID uuid.UUID, query Query) ([]Chat, error) {
 	var chats []Chat
 	db := r.db.WithContext(ctx).
 		Joins("JOIN members ON members.chat_id = chats.id").

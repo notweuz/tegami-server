@@ -10,7 +10,7 @@ import (
 
 type Repository interface {
 	GetByID(ctx context.Context, id uuid.UUID) (*Chat, error)
-	GetAllByUserID(ctx context.Context, userID uuid.UUID, query Query) ([]Chat, error)
+	GetByUserID(ctx context.Context, userID uuid.UUID, query Query) ([]Chat, error)
 }
 
 type Query struct {
@@ -46,7 +46,7 @@ func (s *service) GetByUserID(ctx context.Context, userID uuid.UUID, query Query
 		query.Offset = 0
 	}
 
-	chats, err := s.repository.GetAllByUserID(ctx, userID, query)
+	chats, err := s.repository.GetByUserID(ctx, userID, query)
 	if err != nil {
 		log.Error().Err(err).Str("user_id", userID.String()).Msg("chat service get by user id")
 		return nil, fmt.Errorf("chat service get by user id: %w", err)
