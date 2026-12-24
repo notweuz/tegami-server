@@ -9,8 +9,13 @@ import (
 )
 
 type Repository interface {
+	Create(ctx context.Context, chatID uuid.UUID, create Create) (*Message, error)
 	GetByID(ctx context.Context, id uuid.UUID) (*Message, error)
 	GetByChatID(ctx context.Context, chatID uuid.UUID, query Query) ([]Message, error)
+}
+
+type MemberRepository interface {
+	GetByUserID(ctx context.Context, userID uuid.UUID) // TODO: make it return (*Member, error)
 }
 
 type Query struct {
@@ -18,6 +23,11 @@ type Query struct {
 	Content  string
 	Limit    int
 	Offset   int
+}
+
+type Create struct {
+	UserID  uuid.UUID
+	Content string
 }
 
 type service struct {
@@ -31,6 +41,7 @@ func NewService(repository Repository) *service {
 }
 
 func (s *service) GetByID(ctx context.Context, id uuid.UUID) (*Message, error) {
+	// TODO: check does user has access to chat
 	message, err := s.repository.GetByID(ctx, id)
 	if err != nil {
 		log.Error().Str("id", id.String()).Err(err).Msg("message service get by id")
@@ -47,7 +58,8 @@ func (s *service) GetByChatID(ctx context.Context, chatID uuid.UUID, query Query
 	if query.Offset < 0 {
 		query.Offset = 0
 	}
-
+	// TODO: check does user has access to chat
+	
 	messages, err := s.repository.GetByChatID(ctx, chatID, query)
 	if err != nil {
 		log.Error().Str("chat_id", chatID.String()).Err(err).Msg("message service get by chat id")
