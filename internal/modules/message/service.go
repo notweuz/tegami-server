@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
+	"github.com/notweuz/tegami-server/internal/modules/member"
 	"github.com/rs/zerolog/log"
 )
 
@@ -15,7 +16,7 @@ type Repository interface {
 }
 
 type MemberService interface {
-	GetChatMember(ctx context.Context, chatID uuid.UUID, userID uuid.UUID) // TODO: make it return (*Member, error)
+	GetChatMember(ctx context.Context, chatID uuid.UUID, userID uuid.UUID) (*member.Member, error)
 }
 
 type Query struct {
