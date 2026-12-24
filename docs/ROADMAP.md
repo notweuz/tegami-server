@@ -62,7 +62,7 @@ In this phase, the focus is on designing the chat database schema and building R
   - [ ] Implement Chat repository
   - [x] Implement Message repository
 - [ ] **Chat Endpoints:**
-  - [ ] Create `POST /api/v1/chats` to start a 1-on-1 chat (return the existing chat if a dialog between the two users already exists)
+  - [ ] Create `POST /api/v1/chats` to start a 1-on-1 chat
   - [ ] Create `GET /api/v1/chats` to retrieve the user's conversation list ordered by the latest message timestamp
 - [ ] **Message Endpoints:**
   - [ ] Create `POST /api/v1/chats/:id/messages` to send a text message over REST
