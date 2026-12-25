@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
+	"github.com/notweuz/tegami-server/internal/modules/chat"
 	"github.com/notweuz/tegami-server/internal/modules/member"
 	"github.com/rs/zerolog/log"
 )
@@ -17,6 +18,10 @@ type Repository interface {
 
 type MemberService interface {
 	GetChatMember(ctx context.Context, chatID uuid.UUID, userID uuid.UUID) (*member.Member, error)
+}
+
+type ChatService interface {
+	GetByMessageID(ctx context.Context, messageID uuid.UUID) (*chat.Chat, error)
 }
 
 type Query struct {
@@ -34,17 +39,30 @@ type Create struct {
 type service struct {
 	repository    Repository
 	memberService MemberService
+	chatService   ChatService
 }
 
-func NewService(repository Repository, memberService MemberService) *service {
+func NewService(repository Repository, memberService MemberService, chatService ChatService) *service {
 	return &service{
 		repository:    repository,
 		memberService: memberService,
+		chatService:   chatService,
 	}
 }
 
 func (s *service) GetByID(ctx context.Context, id uuid.UUID) (*Message, error) {
-	// TODO: check does user has access to chat
+	chat, err := s.chatService.GetByMessageID(ctx, id)
+	if err != nil {
+		log.Error().Str("id", id.String()).Err(err).Msg("message service get by id")
+		return nil, fmt.Errorf("message service get by id: %w", err)
+	}
+
+	var userID uuid.UUID // TODO: fetch from ctx, also somehow do 403 error
+	if _, err := s.memberService.GetChatMember(ctx, chat.ID, userID); err != nil {
+		log.Error().Str("id", id.String()).Err(err).Msg("message service get by id")
+		return nil, fmt.Errorf("message service get by id, %s is not a member of chat %s: %w", userID, chat.ID, err)
+	}
+
 	message, err := s.repository.GetByID(ctx, id)
 	if err != nil {
 		log.Error().Str("id", id.String()).Err(err).Msg("message service get by id")
