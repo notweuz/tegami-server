@@ -32,12 +32,14 @@ type Create struct {
 }
 
 type service struct {
-	repository Repository
+	repository    Repository
+	memberService MemberService
 }
 
-func NewService(repository Repository) *service {
+func NewService(repository Repository, memberService MemberService) *service {
 	return &service{
-		repository: repository,
+		repository:    repository,
+		memberService: memberService,
 	}
 }
 
