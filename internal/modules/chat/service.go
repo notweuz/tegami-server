@@ -11,6 +11,7 @@ import (
 type Repository interface {
 	GetByID(ctx context.Context, id uuid.UUID) (*Chat, error)
 	GetByUserID(ctx context.Context, userID uuid.UUID, query Query) ([]Chat, error)
+	GetByMessageID(ctx context.Context, messageID uuid.UUID) (*Chat, error)
 }
 
 type Query struct {

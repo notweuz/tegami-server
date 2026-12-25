@@ -46,6 +46,18 @@ func (r *repository) GetByUserID(ctx context.Context, userID uuid.UUID, query Qu
 	return chats, nil
 }
 
+func (r *repository) GetByMessageID(ctx context.Context, messageID uuid.UUID) (*Chat, error) {
+	var chat Chat
+	if err := r.db.WithContext(ctx).
+		Joins("JOIN members ON members.chat_id = chats.id").
+		Joins("JOIN messages ON messages.member_id = members.id").
+		Where("messages.id = ?", messageID).
+		First(&chat).Error; err != nil {
+		return nil, fmt.Errorf("get chat by message id %s: %w", messageID, parseError(err))
+	}
+	return &chat, nil
+}
+
 func parseError(err error) error {
 	switch {
 	case errors.Is(err, gorm.ErrRecordNotFound):
