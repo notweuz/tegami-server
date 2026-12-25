@@ -1,0 +1,8 @@
+package member
+
+import "errors"
+
+var (
+	ErrMemberNotFound     = errors.New("member not found")
+	ErrMemberAlreadyExist = errors.New("member already exist")
+)
